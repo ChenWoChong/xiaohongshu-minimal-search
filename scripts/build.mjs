@@ -7,6 +7,7 @@ const distDir = path.join(rootDir, "dist");
 const stylusDir = path.join(distDir, "stylus");
 const greasyForkDir = path.join(distDir, "greasyfork");
 
+const commonSource = await readFile(path.join(srcDir, "common.css"), "utf8");
 const homeSource = await readFile(path.join(srcDir, "home.css"), "utf8");
 const searchSource = await readFile(path.join(srcDir, "search.css"), "utf8");
 
@@ -14,9 +15,9 @@ const metadata = {
   stylusName: "小红书极简搜索",
   greasyForkName: "小红书极简搜索 / Xiaohongshu Minimal Search",
   namespace: "https://github.com/wochong/xiaohongshu-minimal-search",
-  version: "1.0.4",
+  version: "1.0.5",
   stylusDescription: "精简小红书首页与搜索页，只保留搜索框和搜索结果。",
-  greasyForkDescription: "精简小红书首页推荐与搜索页 AI 区块，只保留搜索框和搜索结果。",
+  greasyForkDescription: "精简小红书首页推荐、搜索辅助与多余侧栏，只保留搜索框和搜索结果。",
   author: "wochong",
   license: "MIT"
 };
@@ -36,6 +37,10 @@ const stylusContent = `/* ==UserStyle==
 @author       ${metadata.author}
 ==/UserStyle== */
 
+@-moz-document regexp("^https://www\\\\.xiaohongshu\\\\.com(?:/.*)?$") {
+${indentBlock(commonSource)}
+}
+
 @-moz-document regexp("^https://www\\\\.xiaohongshu\\\\.com/explore(?:\\\\?.*)?$") {
 ${indentBlock(homeSource)}
 }
@@ -52,17 +57,25 @@ const greasyForkContent = `// ==UserScript==
 // @description  ${metadata.greasyForkDescription}
 // @author       ${metadata.author}
 // @license      ${metadata.license}
-// @match        https://www.xiaohongshu.com/explore*
-// @match        https://www.xiaohongshu.com/search_result*
-// @match        https://www.xiaohongshu.com/search_result_ai*
+// @match        https://www.xiaohongshu.com/*
 // @run-at       document-start
 // ==/UserScript==
 
 (() => {
+  const commonCss = ${JSON.stringify(commonSource.trim())};
   const homeCss = ${JSON.stringify(homeSource.trim())};
   const searchCss = ${JSON.stringify(searchSource.trim())};
 
-  const css = location.pathname.startsWith("/search_result") ? searchCss : homeCss;
+  let css = commonCss;
+
+  if (location.pathname === "/explore") {
+    css += "\\n" + homeCss;
+  }
+
+  if (location.pathname.startsWith("/search_result")) {
+    css += "\\n" + searchCss;
+  }
+
   const style = document.createElement("style");
   style.id = "xiaohongshu-minimal-search-style";
   style.textContent = css;

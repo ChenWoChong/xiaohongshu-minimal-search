@@ -13,35 +13,46 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
+  assert.match(content, /@version\s+1\.0\.5/);
+  assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
 });
 
-test("Stylus homepage CSS only hides recommendation content under the search area", () => {
+test("Common CSS keeps sidebar and search helper blocks hidden across routes", () => {
   const content = readFileSync(stylusDist, "utf8");
-  const feedOnlyRule = content.match(/#mfContainer > :not\(\.search-area\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
-  const searchDropdownRule = content.match(/\.search-area > :not\(\.input-box\),[\s\S]*?\.input-box > :not\(\.wendian-wrapper\.search-input\.large\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
-  const searchHistoryRule = content.match(/\.ai-sug-history-container,[\s\S]*?\.suggestion-item\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
-  const hiddenHomeBlocksRule = content.match(/\.channel-container,[\s\S]*?\.query-note-wrapper\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
-  const hiddenSidebarRule = content.match(/\.channel-list-content li:has\(> a\[href\*="\/worldcup26"\]\),[\s\S]*?\.channel-list-content \.popover-container:has\(> a\[href\^="\/livelist"\]\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const hiddenSidebarRule = content.match(/\.channel-list-content li:has\(> a\[href\*="\/worldcup26"\]\),[\s\S]*?\.bottom-menu-component:empty\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const compactSidebarRule = content.match(/\.channel-list-content\s*\{[\s\S]*?\n  \}[\s\S]*?\.bottom-menu-component\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const searchPlaceholderRule = content.match(/\.search-area \[placeholder\]::placeholder,[\s\S]*?\.search-layout \[data-placeholder\]:empty::before\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const searchDropdownRule = content.match(/\.ai-sug-history-container,[\s\S]*?body:has\(\.search-layout\) \.dropdown-items\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
 
-  assert.match(feedOnlyRule, /display: none !important;/);
-  assert.match(searchDropdownRule, /\.search-area > :not\(\.input-box\)/);
-  assert.match(searchDropdownRule, /\.input-box > :not\(\.wendian-wrapper\.search-input\.large\)/);
-  assert.match(searchDropdownRule, /display: none !important;/);
-  assert.match(searchHistoryRule, /\.ai-sug-history-container/);
-  assert.match(searchHistoryRule, /\.suggestion-section/);
-  assert.match(searchHistoryRule, /display: none !important;/);
-  assert.match(hiddenHomeBlocksRule, /\.feeds-container/);
-  assert.match(hiddenHomeBlocksRule, /\.note-item/);
-  assert.match(hiddenHomeBlocksRule, /display: none !important;/);
   assert.match(hiddenSidebarRule, /worldcup26/);
   assert.match(hiddenSidebarRule, /red_video/);
   assert.match(hiddenSidebarRule, /livelist/);
+  assert.match(hiddenSidebarRule, /\.bottom-menu-component:empty/);
   assert.match(compactSidebarRule, /justify-content: flex-start !important;/);
   assert.match(compactSidebarRule, /margin-top: 0 !important;/);
-  assert.doesNotMatch(content, /#search-input-in-feeds\s*\{/);
+  assert.match(searchPlaceholderRule, /\[placeholder\]::placeholder/);
+  assert.match(searchPlaceholderRule, /\[data-placeholder\]:empty::before/);
+  assert.match(searchPlaceholderRule, /color: transparent !important;/);
+  assert.match(searchDropdownRule, /\.ai-sug-history-container/);
+  assert.match(searchDropdownRule, /body:has\(\.search-layout\) \.dropdown-container/);
+  assert.match(searchDropdownRule, /display: none !important;/);
+});
+
+test("Stylus homepage CSS only hides recommendation content under the search area", () => {
+  const stylusContent = readFileSync(stylusDist, "utf8");
+  const feedOnlyRule = stylusContent.match(/#mfContainer > :not\(\.search-area\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const searchBoxOnlyRule = stylusContent.match(/\.search-area > :not\(\.input-box\),[\s\S]*?\.input-box > :not\(\.wendian-wrapper\.search-input\.large\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const hiddenHomeBlocksRule = stylusContent.match(/\.channel-container,[\s\S]*?\.query-note-wrapper\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+
+  assert.match(feedOnlyRule, /display: none !important;/);
+  assert.match(searchBoxOnlyRule, /\.search-area > :not\(\.input-box\)/);
+  assert.match(searchBoxOnlyRule, /\.input-box > :not\(\.wendian-wrapper\.search-input\.large\)/);
+  assert.match(searchBoxOnlyRule, /display: none !important;/);
+  assert.match(hiddenHomeBlocksRule, /\.feeds-container/);
+  assert.match(hiddenHomeBlocksRule, /\.note-item/);
+  assert.match(hiddenHomeBlocksRule, /display: none !important;/);
 });
 
 test("Search result CSS hides AI and recommendation helper blocks", () => {
@@ -54,7 +65,9 @@ test("Search result CSS hides AI and recommendation helper blocks", () => {
   assert.match(hiddenAiRule, /\.query-note-wrapper/);
   assert.match(hiddenAiRule, /display: none !important;/);
   assert.equal(searchInputRule, "");
+  assert.match(greasyForkContent, /location\.pathname === "\/explore"/);
   assert.match(greasyForkContent, /location\.pathname\.startsWith\("\/search_result"\)/);
+  assert.match(greasyForkContent, /let css = commonCss;/);
 });
 
 test("Distribution CSS stays free of local extension-specific overlays", () => {
@@ -85,8 +98,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/explore\*/);
-  assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/search_result\*/);
-  assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/search_result_ai\*/);
+  assert.match(content, /@version\s+1\.0\.5/);
+  assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });

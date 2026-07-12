@@ -1,0 +1,42 @@
+.channel-list-content li:has(> a[href*="/worldcup26"]),
+.channel-list-content li:has(> a[href="/red_video"]),
+.channel-list-content a[href^="/livelist"],
+.channel-list-content .popover-container:has(> a[href^="/livelist"]),
+.bottom-channel:has(> a[href^="/livelist"]),
+.bottom-channel:has(> .bottom-menu-component:empty),
+.bottom-menu-component:empty {
+  display: none !important;
+}
+
+.channel-list-content {
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+
+.bottom-channel,
+.bottom-menu-component {
+  margin-top: 0 !important;
+}
+
+.search-area [placeholder]::placeholder,
+.search-layout [placeholder]::placeholder,
+.search-area [data-placeholder]:empty::before,
+.search-layout [data-placeholder]:empty::before {
+  color: transparent !important;
+  opacity: 0 !important;
+}
+
+.ai-sug-history-container,
+.ai-sug-container,
+.history-section,
+.history-header,
+.history-list,
+.suggestion-section,
+.suggestion-list,
+.suggestion-item,
+body:has(.search-area) .dropdown-container,
+body:has(.search-area) .dropdown-items,
+body:has(.search-layout) .dropdown-container,
+body:has(.search-layout) .dropdown-items {
+  display: none !important;
+}
