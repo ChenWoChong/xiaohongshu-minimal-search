@@ -10,6 +10,22 @@
   display: none !important;
 }
 
+.search-area > :not(.input-box),
+.input-box > :not(.wendian-wrapper.search-input.large) {
+  display: none !important;
+}
+
+.ai-sug-history-container,
+.ai-sug-container,
+.history-section,
+.history-header,
+.history-list,
+.suggestion-section,
+.suggestion-list,
+.suggestion-item {
+  display: none !important;
+}
+
 .channel-container,
 #channel-container,
 .feeds-container,
@@ -18,4 +34,21 @@
 .tip-container,
 .query-note-wrapper {
   display: none !important;
+}
+
+.channel-list-content li:has(> a[href*="/worldcup26"]),
+.channel-list-content li:has(> a[href="/red_video"]),
+.channel-list-content a[href^="/livelist"],
+.channel-list-content .popover-container:has(> a[href^="/livelist"]) {
+  display: none !important;
+}
+
+.channel-list-content {
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+
+.bottom-channel,
+.bottom-menu-component {
+  margin-top: 0 !important;
 }

@@ -14,7 +14,7 @@ const metadata = {
   stylusName: "小红书极简搜索",
   greasyForkName: "小红书极简搜索 / Xiaohongshu Minimal Search",
   namespace: "https://github.com/wochong/xiaohongshu-minimal-search",
-  version: "1.0.2",
+  version: "1.0.4",
   stylusDescription: "精简小红书首页与搜索页，只保留搜索框和搜索结果。",
   greasyForkDescription: "精简小红书首页推荐与搜索页 AI 区块，只保留搜索框和搜索结果。",
   author: "wochong",
