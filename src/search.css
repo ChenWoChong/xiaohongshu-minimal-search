@@ -1,0 +1,8 @@
+.search-layout__top,
+.search-layout__middle,
+.ai-chat-section,
+.resizable-divider,
+.query-note-wrapper,
+.filter.ai-chat-filter {
+  display: none !important;
+}

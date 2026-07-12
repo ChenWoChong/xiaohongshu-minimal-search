@@ -1,0 +1,13 @@
+#mfContainer > :not(.search-area) {
+  display: none !important;
+}
+
+.channel-container,
+#channel-container,
+.feeds-container,
+.note-item,
+.feeds-loading,
+.tip-container,
+.query-note-wrapper {
+  display: none !important;
+}
