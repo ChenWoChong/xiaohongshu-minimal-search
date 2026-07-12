@@ -1,3 +1,11 @@
+#app,
+.feeds-page,
+.main-content,
+#mfContainer,
+.search-area {
+  background: transparent !important;
+}
+
 #mfContainer > :not(.search-area) {
   display: none !important;
 }
