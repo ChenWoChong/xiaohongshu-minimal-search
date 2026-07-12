@@ -22,10 +22,24 @@
 
 .search-area [placeholder]::placeholder,
 .search-layout [placeholder]::placeholder,
+.search-area-in-header [placeholder]::placeholder,
+.ai-header-container [placeholder]::placeholder,
+.wendian-wrapper.search-input [placeholder]::placeholder,
 .search-area [data-placeholder]:empty::before,
-.search-layout [data-placeholder]:empty::before {
+.search-layout [data-placeholder]:empty::before,
+.search-area-in-header [data-placeholder]:empty::before,
+.ai-header-container [data-placeholder]:empty::before,
+.wendian-wrapper.search-input [data-placeholder]:empty::before {
   color: transparent !important;
   opacity: 0 !important;
+}
+
+.search-area-in-header .textarea:placeholder-shown,
+.wendian-wrapper.search-input .textarea:placeholder-shown,
+#search-input:placeholder-shown {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  caret-color: rgba(255, 255, 255, 0.84) !important;
 }
 
 .ai-sug-history-container,

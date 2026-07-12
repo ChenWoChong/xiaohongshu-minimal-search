@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.7/);
+  assert.match(content, /@version\s+1\.0\.8/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -23,7 +23,7 @@ test("Common CSS keeps sidebar and search helper blocks hidden across routes", (
   const content = readFileSync(stylusDist, "utf8");
   const hiddenSidebarRule = content.match(/\.channel-list-content li:has\(> a\[href\*="\/worldcup26"\]\),[\s\S]*?\.bottom-menu-component:empty\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const compactSidebarRule = content.match(/\.channel-list-content\s*\{[\s\S]*?\n  \}[\s\S]*?\.bottom-menu-component\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
-  const searchPlaceholderRule = content.match(/\.search-area \[placeholder\]::placeholder,[\s\S]*?\.search-layout \[data-placeholder\]:empty::before\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const searchPlaceholderRule = content.match(/\.search-area \[placeholder\]::placeholder,[\s\S]*?#search-input:placeholder-shown\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const searchDropdownRule = content.match(/\.ai-sug-history-container,[\s\S]*?body:has\(\.search-layout\) \.dropdown-items\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
 
   assert.match(hiddenSidebarRule, /worldcup26/);
@@ -35,8 +35,12 @@ test("Common CSS keeps sidebar and search helper blocks hidden across routes", (
   assert.match(compactSidebarRule, /justify-content: flex-start !important;/);
   assert.match(compactSidebarRule, /margin-top: 0 !important;/);
   assert.match(searchPlaceholderRule, /\[placeholder\]::placeholder/);
+  assert.match(searchPlaceholderRule, /\.search-area-in-header \[placeholder\]::placeholder/);
+  assert.match(searchPlaceholderRule, /\.wendian-wrapper\.search-input \[placeholder\]::placeholder/);
   assert.match(searchPlaceholderRule, /\[data-placeholder\]:empty::before/);
   assert.match(searchPlaceholderRule, /color: transparent !important;/);
+  assert.match(searchPlaceholderRule, /#search-input:placeholder-shown/);
+  assert.match(searchPlaceholderRule, /-webkit-text-fill-color: transparent !important;/);
   assert.match(searchDropdownRule, /\.ai-sug-history-container/);
   assert.match(searchDropdownRule, /body:has\(\.search-layout\) \.dropdown-container/);
   assert.match(searchDropdownRule, /display: none !important;/);
@@ -100,7 +104,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.7/);
+  assert.match(content, /@version\s+1\.0\.8/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });
