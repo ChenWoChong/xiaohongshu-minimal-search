@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.5/);
+  assert.match(content, /@version\s+1\.0\.7/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -28,7 +28,9 @@ test("Common CSS keeps sidebar and search helper blocks hidden across routes", (
 
   assert.match(hiddenSidebarRule, /worldcup26/);
   assert.match(hiddenSidebarRule, /red_video/);
-  assert.match(hiddenSidebarRule, /livelist/);
+  assert.match(hiddenSidebarRule, /\.channel-list-content li:has\(> a\[href\^="\/livelist"\]\)/);
+  assert.match(hiddenSidebarRule, /\.channel-list-content li:has\(> \.popover-container > a\[href\^="\/livelist"\]\)/);
+  assert.match(hiddenSidebarRule, /\.bottom-channel\.bottom-menu-component/);
   assert.match(hiddenSidebarRule, /\.bottom-menu-component:empty/);
   assert.match(compactSidebarRule, /justify-content: flex-start !important;/);
   assert.match(compactSidebarRule, /margin-top: 0 !important;/);
@@ -98,7 +100,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.5/);
+  assert.match(content, /@version\s+1\.0\.7/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });

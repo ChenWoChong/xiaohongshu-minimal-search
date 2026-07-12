@@ -1,8 +1,10 @@
 .channel-list-content li:has(> a[href*="/worldcup26"]),
 .channel-list-content li:has(> a[href="/red_video"]),
-.channel-list-content a[href^="/livelist"],
-.channel-list-content .popover-container:has(> a[href^="/livelist"]),
+.channel-list-content li:has(> a[href^="/livelist"]),
+.channel-list-content li:has(> .popover-container > a[href^="/livelist"]),
 .bottom-channel:has(> a[href^="/livelist"]),
+.bottom-channel:has(> .popover-container > a[href^="/livelist"]),
+.bottom-channel.bottom-menu-component,
 .bottom-channel:has(> .bottom-menu-component:empty),
 .bottom-menu-component:empty {
   display: none !important;
