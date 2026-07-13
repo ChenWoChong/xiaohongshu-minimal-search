@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.8/);
+  assert.match(content, /@version\s+1\.0\.9/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -42,6 +42,11 @@ test("Common CSS keeps sidebar and search helper blocks hidden across routes", (
   assert.match(searchPlaceholderRule, /#search-input:placeholder-shown/);
   assert.match(searchPlaceholderRule, /-webkit-text-fill-color: transparent !important;/);
   assert.match(searchDropdownRule, /\.ai-sug-history-container/);
+  assert.match(searchDropdownRule, /\.ai-dropdown-panel/);
+  assert.match(searchDropdownRule, /\.xhs-ai-chat-recommend/);
+  assert.match(searchDropdownRule, /\.sug-container-wrapper/);
+  assert.match(searchDropdownRule, /\.sug-container/);
+  assert.match(searchDropdownRule, /\.sug-box/);
   assert.match(searchDropdownRule, /body:has\(\.search-layout\) \.dropdown-container/);
   assert.match(searchDropdownRule, /display: none !important;/);
 });
@@ -104,7 +109,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.8/);
+  assert.match(content, /@version\s+1\.0\.9/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });

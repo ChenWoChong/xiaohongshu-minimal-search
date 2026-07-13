@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         小红书极简搜索
 @namespace    https://github.com/wochong/xiaohongshu-minimal-search
-@version      1.0.8
+@version      1.0.9
 @description  精简小红书首页与搜索页，只保留搜索框和搜索结果。
 @author       wochong
 ==/UserStyle== */
@@ -59,6 +59,16 @@
   .suggestion-section,
   .suggestion-list,
   .suggestion-item,
+  .ai-dropdown-panel,
+  .ai-sug-history-divider,
+  .xhs-ai-chat-recommend,
+  .xhs-ai-chat-recommend__item,
+  .sug-container-wrapper,
+  .sug-container,
+  .sug-box,
+  .sug-wrapper,
+  .sug-item,
+  .query-trending,
   body:has(.search-area) .dropdown-container,
   body:has(.search-area) .dropdown-items,
   body:has(.search-layout) .dropdown-container,
