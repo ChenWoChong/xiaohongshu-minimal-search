@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.9/);
+  assert.match(content, /@version\s+1\.0\.10/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -66,15 +66,13 @@ test("Stylus homepage CSS only hides recommendation content under the search are
   assert.match(hiddenHomeBlocksRule, /display: none !important;/);
 });
 
-test("Search result CSS hides AI and recommendation helper blocks", () => {
+test("Search result CSS keeps result-side controls visible while route injection still works", () => {
   const stylusContent = readFileSync(stylusDist, "utf8");
   const greasyForkContent = readFileSync(greasyForkDist, "utf8");
   const hiddenAiRule = stylusContent.match(/\.search-layout__top,[\s\S]*?\.filter\.ai-chat-filter\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const searchInputRule = stylusContent.match(/#search-input\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
 
-  assert.match(hiddenAiRule, /\.search-layout__middle/);
-  assert.match(hiddenAiRule, /\.query-note-wrapper/);
-  assert.match(hiddenAiRule, /display: none !important;/);
+  assert.equal(hiddenAiRule, "");
   assert.equal(searchInputRule, "");
   assert.match(greasyForkContent, /location\.pathname === "\/explore"/);
   assert.match(greasyForkContent, /location\.pathname\.startsWith\("\/search_result"\)/);
@@ -109,7 +107,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.9/);
+  assert.match(content, /@version\s+1\.0\.10/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });
