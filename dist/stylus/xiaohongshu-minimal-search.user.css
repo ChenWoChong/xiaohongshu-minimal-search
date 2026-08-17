@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name         小红书极简搜索
 @namespace    https://github.com/wochong/xiaohongshu-minimal-search
-@version      1.0.10
+@version      1.0.13
 @description  精简小红书首页与搜索页，只保留搜索框和搜索结果。
 @author       wochong
 ==/UserStyle== */
@@ -86,7 +86,9 @@
     background: transparent !important;
   }
   
-  #mfContainer > :not(.search-area) {
+  #mfContainer > :not(.search-area):not(.feeds-content),
+  .feeds-content > :not(.search-area):not(.feeds-content__feed-layer),
+  .feeds-content__feed-layer > :not(.search-area) {
     display: none !important;
   }
   
@@ -94,7 +96,16 @@
   .input-box > :not(.wendian-wrapper.search-input.large) {
     display: none !important;
   }
+  .search-area .wendian-wrapper.search-input.large .ai-sug-history-divider,
+  .search-area .wendian-wrapper.search-input.large .ai-dropdown-panel,
+  .search-area .wendian-wrapper.search-input.large .xhs-skill-capsule-row {
+    display: none !important;
+  }
   
+  .search-area .wendian-wrapper.search-input.large .textarea-container-when-history-visible {
+    border-radius: 24px !important;
+    border-bottom-style: solid !important;
+  }
   .channel-container,
   #channel-container,
   .feeds-container,
