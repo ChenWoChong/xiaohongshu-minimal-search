@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.13/);
+  assert.match(content, /@version\s+1\.0\.14/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -53,13 +53,14 @@ test("Common CSS keeps sidebar and search helper blocks hidden across routes", (
 
 test("Stylus homepage CSS preserves a search area nested in the feeds content shell", () => {
   const stylusContent = readFileSync(stylusDist, "utf8");
-  const feedOnlyRule = stylusContent.match(/#mfContainer > :not\(\.search-area\):not\(\.feeds-content\),[\s\S]*?\.feeds-content__feed-layer > :not\(\.search-area\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
+  const feedOnlyRule = stylusContent.match(/#mfContainer > :not\(\.search-area\):not\(\.feeds-content\):not\(\.wendian-home-overlay\),[\s\S]*?\.feeds-content__feed-layer > :not\(\.search-area\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const searchBoxOnlyRule = stylusContent.match(/\.search-area > :not\(\.input-box\),[\s\S]*?\.input-box > :not\(\.wendian-wrapper\.search-input\.large\)\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const focusedHomeSearchRule = stylusContent.match(/\.search-area \.wendian-wrapper\.search-input\.large \.ai-sug-history-divider,[\s\S]*?\.textarea-container-when-history-visible\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
   const hiddenHomeBlocksRule = stylusContent.match(/\.channel-container,[\s\S]*?\.query-note-wrapper\s*\{[\s\S]*?\n  \}/)?.[0] ?? "";
 
   assert.match(feedOnlyRule, /display: none !important;/);
   assert.match(feedOnlyRule, /:not\(\.feeds-content\)/);
+  assert.match(feedOnlyRule, /:not\(\.wendian-home-overlay\)/);
   assert.match(feedOnlyRule, /\.feeds-content > :not\(\.search-area\):not\(\.feeds-content__feed-layer\)/);
   assert.match(feedOnlyRule, /\.feeds-content__feed-layer > :not\(\.search-area\)/);
   assert.match(searchBoxOnlyRule, /\.search-area > :not\(\.input-box\)/);
@@ -115,7 +116,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.13/);
+  assert.match(content, /@version\s+1\.0\.14/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });

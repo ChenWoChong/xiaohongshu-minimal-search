@@ -6,7 +6,7 @@
   background: transparent !important;
 }
 
-#mfContainer > :not(.search-area):not(.feeds-content),
+#mfContainer > :not(.search-area):not(.feeds-content):not(.wendian-home-overlay),
 .feeds-content > :not(.search-area):not(.feeds-content__feed-layer),
 .feeds-content__feed-layer > :not(.search-area) {
   display: none !important;
