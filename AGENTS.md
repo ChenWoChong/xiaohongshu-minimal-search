@@ -12,6 +12,7 @@
 - 首页搜索框可能嵌套在 `.feeds-content > .feeds-content__feed-layer` 中；隐藏首页推荐内容时必须保留这两层及其内部 `.search-area`，不能隐藏整个 `.feeds-content` 容器或中间层。
 - 首页搜索框点击后，必须隐藏 AI 历史、推荐面板及技能胶囊行，并消除 `textarea-container-when-history-visible` 带来的下拉展开外观；搜索框本身仍须可输入。
 - 首页点击 `问点点` 后，要保留 `.wendian-home-overlay` AI 工作台；它是首页原地展开的 AI 功能，不能被首页推荐内容的隐藏规则误伤。
+- 首页 AI 工作台中的 `.wendian-home-overlay__skills` 及其 `.xhs-wendian-skill-card`（`做旅行攻略`、`答疑解惑`）必须正常显示且可点击；点击后生成的二级工作台包裹在 `.skill-overlay-motion-shell` 中，也必须保留，避免误当推荐内容隐藏。
 - 搜索页保留上方过滤栏、右侧 AI 总结和筛选按钮，只隐藏历史记录下拉、猜你想搜、推荐搜索和聚焦后的搜索建议下拉。
 - 首页点击 `问点点` 后，也不应再出现 AI 推荐问题下拉面板。
 - `通知` 页顶部搜索框点击聚焦后，也不应出现历史记录、猜你想搜或推荐搜索下拉。
