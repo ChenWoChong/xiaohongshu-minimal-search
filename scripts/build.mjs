@@ -15,7 +15,7 @@ const metadata = {
   stylusName: "小红书极简搜索",
   greasyForkName: "小红书极简搜索 / Xiaohongshu Minimal Search",
   namespace: "https://github.com/wochong/xiaohongshu-minimal-search",
-  version: "1.0.17",
+  version: "1.0.18",
   stylusDescription: "精简小红书首页与搜索页，只保留搜索框和搜索结果。",
   greasyForkDescription: "精简小红书首页推荐、搜索辅助与多余侧栏，只保留搜索框和搜索结果。",
   author: "wochong",
@@ -66,42 +66,64 @@ const greasyForkContent = `// ==UserScript==
   const homeCss = ${JSON.stringify(homeSource.trim())};
   const searchCss = ${JSON.stringify(searchSource.trim())};
 
-  let css = commonCss;
-
-  if (location.pathname === "/explore") {
-    css += "\\n" + homeCss;
-  }
-
-  if (location.pathname.startsWith("/search_result")) {
-    css += "\\n" + searchCss;
-  }
-
   const style = document.createElement("style");
   style.id = "xiaohongshu-minimal-search-style";
-  style.textContent = css;
+
+  const applyCss = () => {
+    let css = commonCss;
+
+    if (location.pathname === "/explore") {
+      css += "\\n" + homeCss;
+    }
+
+    if (location.pathname.startsWith("/search_result")) {
+      css += "\\n" + searchCss;
+    }
+
+    if (style.textContent !== css) {
+      style.textContent = css;
+    }
+  };
+
+  applyCss();
 
   const attachStyle = () => {
     const parent = document.head || document.documentElement;
-    if (!parent || document.getElementById(style.id)) {
-      return;
+    if (!parent) {
+      return false;
     }
-    parent.appendChild(style);
+    if (!style.isConnected) {
+      parent.appendChild(style);
+    }
+    return true;
   };
 
   if (document.head || document.documentElement) {
     attachStyle();
-    return;
+  } else {
+    const observer = new MutationObserver(() => {
+      if (attachStyle()) {
+        observer.disconnect();
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
   }
 
-  const observer = new MutationObserver(() => {
-    if (!document.head && !document.documentElement) {
-      return;
-    }
+  const refresh = () => {
+    applyCss();
     attachStyle();
-    observer.disconnect();
-  });
+  };
 
-  observer.observe(document, { childList: true, subtree: true });
+  window.addEventListener("popstate", refresh);
+
+  for (const method of ["pushState", "replaceState"]) {
+    const original = history[method];
+    history[method] = function (...args) {
+      const result = original.apply(this, args);
+      refresh();
+      return result;
+    };
+  }
 })();
 `;
 

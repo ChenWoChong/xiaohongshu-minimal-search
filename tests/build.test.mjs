@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.17/);
+  assert.match(content, /@version\s+1\.0\.18/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -89,7 +89,11 @@ test("Search result CSS keeps result-side controls visible while route injection
   assert.equal(searchInputRule, "");
   assert.match(greasyForkContent, /location\.pathname === "\/explore"/);
   assert.match(greasyForkContent, /location\.pathname\.startsWith\("\/search_result"\)/);
-  assert.match(greasyForkContent, /let css = commonCss;/);
+  assert.match(greasyForkContent, /const applyCss = \(\) => \{/);
+  assert.match(greasyForkContent, /window\.addEventListener\("popstate", refresh\)/);
+  assert.match(greasyForkContent, /\["pushState", "replaceState"\]/);
+  assert.match(greasyForkContent, /history\[method\] = function/);
+  assert.match(greasyForkContent, /if \(style\.textContent !== css\)/);
 });
 
 test("Distribution CSS stays free of local extension-specific overlays", () => {
@@ -120,7 +124,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.17/);
+  assert.match(content, /@version\s+1\.0\.18/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });

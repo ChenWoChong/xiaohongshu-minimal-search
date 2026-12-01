@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         小红书极简搜索 / Xiaohongshu Minimal Search
 // @namespace    https://github.com/wochong/xiaohongshu-minimal-search
-// @version      1.0.17
+// @version      1.0.18
 // @description  精简小红书首页推荐、搜索辅助与多余侧栏，只保留搜索框和搜索结果。
 // @author       wochong
 // @license      MIT
@@ -14,40 +14,62 @@
   const homeCss = "#app,\n.feeds-page,\n.main-content,\n#mfContainer,\n.search-area {\n  background: transparent !important;\n}\n\n#mfContainer > :not(.search-area):not(.feeds-content):not(.wendian-home-overlay):not(.skill-overlay-motion-shell),\n.feeds-content > :not(.search-area):not(.feeds-content__feed-layer),\n.feeds-content__feed-layer > :not(.search-area) {\n  display: none !important;\n}\n\n.search-area > :not(.input-box),\n.input-box > :not(.wendian-wrapper.search-input.large) {\n  display: none !important;\n}\n.search-area .wendian-wrapper.search-input.large .ai-sug-history-divider,\n.search-area .wendian-wrapper.search-input.large .ai-dropdown-panel,\n.search-area .wendian-wrapper.search-input.large .xhs-skill-capsule-row {\n  display: none !important;\n}\n\n.search-area .wendian-wrapper.search-input .textarea-container-when-history-visible {\n  border-radius: 28px !important;\n  border-bottom: 0.5px solid var(--separator2) !important;\n}\n.channel-container,\n#channel-container,\n.feeds-container,\n.note-item,\n.feeds-loading,\n.tip-container,\n.query-note-wrapper {\n  display: none !important;\n}";
   const searchCss = "";
 
-  let css = commonCss;
-
-  if (location.pathname === "/explore") {
-    css += "\n" + homeCss;
-  }
-
-  if (location.pathname.startsWith("/search_result")) {
-    css += "\n" + searchCss;
-  }
-
   const style = document.createElement("style");
   style.id = "xiaohongshu-minimal-search-style";
-  style.textContent = css;
+
+  const applyCss = () => {
+    let css = commonCss;
+
+    if (location.pathname === "/explore") {
+      css += "\n" + homeCss;
+    }
+
+    if (location.pathname.startsWith("/search_result")) {
+      css += "\n" + searchCss;
+    }
+
+    if (style.textContent !== css) {
+      style.textContent = css;
+    }
+  };
+
+  applyCss();
 
   const attachStyle = () => {
     const parent = document.head || document.documentElement;
-    if (!parent || document.getElementById(style.id)) {
-      return;
+    if (!parent) {
+      return false;
     }
-    parent.appendChild(style);
+    if (!style.isConnected) {
+      parent.appendChild(style);
+    }
+    return true;
   };
 
   if (document.head || document.documentElement) {
     attachStyle();
-    return;
+  } else {
+    const observer = new MutationObserver(() => {
+      if (attachStyle()) {
+        observer.disconnect();
+      }
+    });
+    observer.observe(document, { childList: true, subtree: true });
   }
 
-  const observer = new MutationObserver(() => {
-    if (!document.head && !document.documentElement) {
-      return;
-    }
+  const refresh = () => {
+    applyCss();
     attachStyle();
-    observer.disconnect();
-  });
+  };
 
-  observer.observe(document, { childList: true, subtree: true });
+  window.addEventListener("popstate", refresh);
+
+  for (const method of ["pushState", "replaceState"]) {
+    const original = history[method];
+    history[method] = function (...args) {
+      const result = original.apply(this, args);
+      refresh();
+      return result;
+    };
+  }
 })();
