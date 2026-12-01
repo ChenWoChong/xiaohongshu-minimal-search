@@ -39,7 +39,6 @@
 #search-input:placeholder-shown {
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  caret-color: rgba(255, 255, 255, 0.84) !important;
 }
 
 .ai-sug-history-container,

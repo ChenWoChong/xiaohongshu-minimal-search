@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.16/);
+  assert.match(content, /@version\s+1\.0\.17/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -41,6 +41,7 @@ test("Common CSS keeps sidebar and search helper blocks hidden across routes", (
   assert.match(searchPlaceholderRule, /color: transparent !important;/);
   assert.match(searchPlaceholderRule, /#search-input:placeholder-shown/);
   assert.match(searchPlaceholderRule, /-webkit-text-fill-color: transparent !important;/);
+  assert.doesNotMatch(searchPlaceholderRule, /caret-color:\s*rgba\(255, 255, 255/);
   assert.match(searchDropdownRule, /\.ai-sug-history-container/);
   assert.match(searchDropdownRule, /\.ai-dropdown-panel/);
   assert.match(searchDropdownRule, /\.xhs-ai-chat-recommend/);
@@ -70,7 +71,9 @@ test("Stylus homepage CSS preserves a search area nested in the feeds content sh
   assert.match(focusedHomeSearchRule, /\.ai-dropdown-panel/);
   assert.match(focusedHomeSearchRule, /\.xhs-skill-capsule-row/);
   assert.match(focusedHomeSearchRule, /\.textarea-container-when-history-visible/);
-  assert.match(focusedHomeSearchRule, /border-radius: 24px !important;/);
+  assert.match(focusedHomeSearchRule, /\.search-area \.wendian-wrapper\.search-input \.textarea-container-when-history-visible/);
+  assert.match(focusedHomeSearchRule, /border-radius: 28px !important;/);
+  assert.match(focusedHomeSearchRule, /border-bottom: 0\.5px solid var\(--separator2\) !important;/);
   assert.match(hiddenHomeBlocksRule, /\.feeds-container/);
   assert.match(hiddenHomeBlocksRule, /\.note-item/);
   assert.match(hiddenHomeBlocksRule, /display: none !important;/);
@@ -117,7 +120,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.16/);
+  assert.match(content, /@version\s+1\.0\.17/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });
