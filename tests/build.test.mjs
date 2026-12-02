@@ -13,7 +13,7 @@ test("Stylus distribution file exists with UserStyle metadata", () => {
   const content = readFileSync(stylusDist, "utf8");
   assert.match(content, /==UserStyle==/);
   assert.match(content, /@name\s+小红书极简搜索/);
-  assert.match(content, /@version\s+1\.0\.19/);
+  assert.match(content, /@version\s+1\.0\.20/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\(\?:\/\.\*\)\?\$"\) \{/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/explore/);
   assert.match(content, /@-moz-document regexp\("\^https:\/\/www\\\\\.xiaohongshu\\\\\.com\/search_result/);
@@ -124,7 +124,7 @@ test("Greasy Fork distribution file exists with UserScript metadata", () => {
   const content = readFileSync(greasyForkDist, "utf8");
   assert.match(content, /==UserScript==/);
   assert.match(content, /@name\s+小红书极简搜索 \/ Xiaohongshu Minimal Search/);
-  assert.match(content, /@version\s+1\.0\.19/);
+  assert.match(content, /@version\s+1\.0\.20/);
   assert.match(content, /@match\s+https:\/\/www\.xiaohongshu\.com\/\*/);
   assert.match(content, /@license\s+MIT/);
 });
@@ -138,4 +138,6 @@ test("Greasy Fork keeps a favorites entry above the profile menu", () => {
   assert.match(content, /profileItem\.before\(item\)/);
   assert.match(content, /new MutationObserver/);
   assert.match(content, /scheduleFavoritesButton/);
+  assert.match(content, /addEventListener\("DOMContentLoaded"/);
+  assert.match(content, /existingLabel\?\.textContent\.trim\(\) === "收藏"/);
 });

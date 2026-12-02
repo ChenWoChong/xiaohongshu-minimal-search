@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         小红书极简搜索 / Xiaohongshu Minimal Search
 // @namespace    https://github.com/wochong/xiaohongshu-minimal-search
-// @version      1.0.19
+// @version      1.0.20
 // @description  精简小红书首页推荐、搜索辅助与多余侧栏，只保留搜索框和搜索结果。
 // @author       wochong
 // @license      MIT
@@ -84,17 +84,21 @@
     const existing = sidebar.querySelector(favoritesSelector);
     if (existing) {
       const existingLink = existing.querySelector("a");
-      if (existingLink && existingLink.getAttribute("href") !== favoritesHref) {
-        existingLink.setAttribute("href", favoritesHref);
+      const existingLabel = existingLink?.querySelector(".channel");
+      if (existingLink && existingLabel?.textContent.trim() === "收藏") {
+        if (existingLink.getAttribute("href") !== favoritesHref) {
+          existingLink.setAttribute("href", favoritesHref);
+        }
+        if (existing.nextElementSibling !== profileItem) {
+          profileItem.before(existing);
+        }
+        return;
       }
-      if (existing.nextElementSibling !== profileItem) {
-        profileItem.before(existing);
-      }
-      return;
+      existing.removeAttribute("data-xiaohongshu-minimal-favorites");
     }
 
     const template = sidebar.querySelector('a[href^="/notification"]')?.closest(".popover-container");
-    if (!template) {
+    if (!template || template === profileItem) {
       return;
     }
 
@@ -132,14 +136,15 @@
   };
 
   let favoritesTimer = 0;
-  const scheduleFavoritesButton = () => {
-    if (favoritesTimer) {
+  let favoritesBootstrapped = false;
+  const scheduleFavoritesButton = (delay = 250) => {
+    if (!favoritesBootstrapped || favoritesTimer) {
       return;
     }
     favoritesTimer = setTimeout(() => {
       favoritesTimer = 0;
       ensureFavoritesButton();
-    }, 50);
+    }, delay);
   };
 
   const favoritesObserver = new MutationObserver((mutations) => {
@@ -176,7 +181,6 @@
       return false;
     }
     favoritesObserver.observe(document.documentElement, { childList: true, subtree: true });
-    ensureFavoritesButton();
     return true;
   };
 
@@ -189,10 +193,21 @@
     bootstrap.observe(document, { childList: true, subtree: true });
   }
 
+  const bootstrapFavoritesButton = () => {
+    favoritesBootstrapped = true;
+    scheduleFavoritesButton(800);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", bootstrapFavoritesButton, { once: true });
+  } else {
+    bootstrapFavoritesButton();
+  }
+
   const refresh = () => {
     applyCss();
     attachStyle();
-    ensureFavoritesButton();
+    scheduleFavoritesButton();
   };
 
   window.addEventListener("popstate", refresh);
