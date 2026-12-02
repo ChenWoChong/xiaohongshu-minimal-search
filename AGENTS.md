@@ -56,6 +56,18 @@
 - 不要只恢复聚焦态的 `border-bottom-style` 而忽略颜色；站点会把底边颜色设为透明。
 - 不要只覆盖搜索结果页的搜索下拉；首页 `问点点` 面板和 `通知` 页顶部搜索框各自的独立下拉容器也必须处理。
 - 不要让首页的推荐流隐藏规则在无刷新跳到搜索结果页后继续生效，否则 `.feeds-container` 和 `.note-item` 会把真实结果一起隐藏。
+- 不要在用户未明确确认时自动发布或更新 Greasy Fork 线上版本；每次代码改完只主动询问是否进入发布与实测流程。
+
+## 发布与实测
+
+- 每次改完代码并通过 `npm run build && npm test` 后，主动询问用户是否需要发布到 Greasy Fork 并回小红书实测；得到明确确认后再执行。
+- 用户确认后按以下流程走完，不要只发布不实测：
+  1. `scripts/build.mjs` 版本号 `+1`，执行 `npm run build && npm test`
+  2. 提交并推送代码
+  3. 在 Greasy Fork 脚本页 `https://greasyfork.org/zh-CN/scripts/608412` 点“更新”，上传 `dist/greasyfork/xiaohongshu-minimal-search.user.js`，填写更新日志并发布
+  4. 在 Tampermonkey 中更新到线上新版本；若 `update.greasyfork.org` 仍返回旧版本，用 `?v=<版本号>` 绕过缓存，安装后确认 `@downloadURL` / `@updateURL` 仍是不带参数的正式地址
+  5. 回小红书实测：首页保持精简、搜索框聚焦后仍是完整胶囊且有光标、占位词不可见、从首页搜索后结果列表正常、返回首页后推荐流仍隐藏
+  6. 汇报线上版本、脚本链接、提交号和实测结果
 
 ## Verify
 
