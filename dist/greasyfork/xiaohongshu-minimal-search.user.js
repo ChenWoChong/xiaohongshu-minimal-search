@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         小红书极简搜索 / Xiaohongshu Minimal Search
 // @namespace    https://github.com/wochong/xiaohongshu-minimal-search
-// @version      1.0.18
+// @version      1.0.19
 // @description  精简小红书首页推荐、搜索辅助与多余侧栏，只保留搜索框和搜索结果。
 // @author       wochong
 // @license      MIT
@@ -57,9 +57,142 @@
     observer.observe(document, { childList: true, subtree: true });
   }
 
+  const favoritesSelector = "[data-xiaohongshu-minimal-favorites]";
+
+  const ensureFavoritesButton = () => {
+    const sidebar = document.querySelector(".channel-list-content");
+    if (!sidebar) {
+      return;
+    }
+
+    const profileLink = sidebar.querySelector('a[href^="/user/profile/"]');
+    if (!profileLink) {
+      return;
+    }
+
+    const profileHref = (profileLink.getAttribute("href") || "").split("?")[0];
+    if (!profileHref) {
+      return;
+    }
+
+    const favoritesHref = profileHref + "?tab=fav&subTab=note";
+    const profileItem = profileLink.closest(".popover-container");
+    if (!profileItem) {
+      return;
+    }
+
+    const existing = sidebar.querySelector(favoritesSelector);
+    if (existing) {
+      const existingLink = existing.querySelector("a");
+      if (existingLink && existingLink.getAttribute("href") !== favoritesHref) {
+        existingLink.setAttribute("href", favoritesHref);
+      }
+      if (existing.nextElementSibling !== profileItem) {
+        profileItem.before(existing);
+      }
+      return;
+    }
+
+    const template = sidebar.querySelector('a[href^="/notification"]')?.closest(".popover-container");
+    if (!template) {
+      return;
+    }
+
+    const item = template.cloneNode(true);
+    item.setAttribute("data-xiaohongshu-minimal-favorites", "");
+    item.querySelectorAll("[id]").forEach((node) => node.removeAttribute("id"));
+
+    const link = item.querySelector("a");
+    if (!link) {
+      return;
+    }
+
+    link.removeAttribute("aria-current");
+    link.classList.remove("active", "router-link-exact-active");
+    link.setAttribute("title", "收藏");
+    link.setAttribute("href", favoritesHref);
+
+    const icon = link.querySelector("svg");
+    if (icon) {
+      icon.setAttribute("viewBox", "0 0 24 24");
+      icon.setAttribute(
+        "style",
+        "fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;"
+      );
+      icon.innerHTML =
+        '<path d="M7 3.5h10A1.5 1.5 0 0 1 18.5 5v16l-6.5-4.2L5.5 21V5A1.5 1.5 0 0 1 7 3.5Z"></path>';
+    }
+
+    const label = link.querySelector(".channel");
+    if (label) {
+      label.textContent = "收藏";
+    }
+
+    profileItem.before(item);
+  };
+
+  let favoritesTimer = 0;
+  const scheduleFavoritesButton = () => {
+    if (favoritesTimer) {
+      return;
+    }
+    favoritesTimer = setTimeout(() => {
+      favoritesTimer = 0;
+      ensureFavoritesButton();
+    }, 50);
+  };
+
+  const favoritesObserver = new MutationObserver((mutations) => {
+    for (const mutation of mutations) {
+      for (const node of mutation.addedNodes) {
+        if (node.nodeType !== 1) {
+          continue;
+        }
+        if (
+          node.matches(".channel-list-content, .channel-list-content *") ||
+          node.querySelector?.(".channel-list-content")
+        ) {
+          scheduleFavoritesButton();
+          return;
+        }
+      }
+      for (const node of mutation.removedNodes) {
+        if (node.nodeType !== 1) {
+          continue;
+        }
+        if (
+          node.matches(favoritesSelector + ", .channel-list-content") ||
+          node.querySelector?.(favoritesSelector)
+        ) {
+          scheduleFavoritesButton();
+          return;
+        }
+      }
+    }
+  });
+
+  const startFavoritesObserver = () => {
+    if (!document.documentElement) {
+      return false;
+    }
+    favoritesObserver.observe(document.documentElement, { childList: true, subtree: true });
+    ensureFavoritesButton();
+    return true;
+  };
+
+  if (!startFavoritesObserver()) {
+    const bootstrap = new MutationObserver(() => {
+      if (startFavoritesObserver()) {
+        bootstrap.disconnect();
+      }
+    });
+    bootstrap.observe(document, { childList: true, subtree: true });
+  }
+
   const refresh = () => {
     applyCss();
     attachStyle();
+    ensureFavoritesButton();
   };
 
   window.addEventListener("popstate", refresh);

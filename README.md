@@ -31,6 +31,7 @@ tests/
 - 精简 `https://www.xiaohongshu.com/explore?channel_id=homefeed_recommend` 首页
 - 首页只保留搜索框
 - 搜索页只保留搜索框与搜索结果
+- Greasy Fork 版本在侧栏 `我` 上方提供长期存在的 `收藏` 入口（纯 CSS 的 Stylus 版本无法注入可点击入口）
 - 屏蔽搜索页 AI 总结、推荐词与侧边栏
 - 同时生成 Stylus / Greasy Fork 两个发布版本
 
